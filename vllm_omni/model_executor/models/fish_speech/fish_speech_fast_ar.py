@@ -307,6 +307,8 @@ class FishSpeechFastAR(nn.Module):
         # Pre-allocated buffers (lazily initialised on first forward).
         self._embed_buf: torch.Tensor | None = None
         self._pos_ids: torch.Tensor | None = None
+        self._k_cache: torch.Tensor | None = None
+        self._v_cache: torch.Tensor | None = None
         self._compiled_model_fwd: object | None = None
         self._compile_attempted = False
         self._compile_failed = False
@@ -323,6 +325,11 @@ class FishSpeechFastAR(nn.Module):
             return
         self._embed_buf = torch.zeros(bsz, max_seq, self._fast_dim, dtype=dtype, device=device)
         self._pos_ids = torch.arange(max_seq, dtype=torch.long, device=device)
+        num_layers = self.config.num_hidden_layers
+        num_kv_heads = self.config.num_key_value_heads
+        head_dim = self.config.head_dim
+        self._k_cache = torch.empty(num_layers, bsz, num_kv_heads, max_seq, head_dim, dtype=dtype, device=device)
+        self._v_cache = torch.empty_like(self._k_cache)
 
     def _setup_compile(self) -> None:
         if self._compile_attempted:
