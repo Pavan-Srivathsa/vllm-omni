@@ -124,6 +124,38 @@ class _FastARAttention(nn.Module):
         output, _ = self.o_proj(attn_out)
         return output.view(bsz, seq_len, -1)
 
+    def forward_one(self, hidden_states, position_ids, k_cache, v_cache, cache_pos):
+        bsz = int(hidden_states.shape[0])
+
+        # 1. make Q, K, V for this one token
+        qkv, _ = self.qkv_proj(hidden_states.reshape(bsz, -1))
+        q, k, v = qkv.split([self.q_size, self.kv_size, self.kv_size], dim=-1)
+        if self.q_norm is not None:
+            q = self.q_norm(q.view(-1, self.num_heads, self.head_dim)).view(q.shape)
+            k = self.k_norm(k.view(-1, self.num_kv_heads, self.head_dim)).view(k.shape)
+        q, k = self.rotary_emb(position_ids.reshape(-1), q, k)
+
+        q = q.view(bsz, self.num_heads, self.head_dim).unsqueeze(2)
+        k = k.view(bsz, self.num_kv_heads, self.head_dim)
+        v = v.view(bsz, self.num_kv_heads, self.head_dim)
+
+        # 2. save K and V in this token's slot
+        k_cache[:bsz, :, cache_pos, :] = k
+        v_cache[:bsz, :, cache_pos, :] = v
+
+        # 3. look at every saved token up to this one
+        attn_out = F.scaled_dot_product_attention(
+            q,
+            k_cache[:bsz, :, : cache_pos + 1, :],
+            v_cache[:bsz, :, : cache_pos + 1, :],
+            scale=self.scaling,
+            is_causal=False,
+            enable_gqa=self._use_gqa,
+        )
+        attn_out = attn_out.transpose(1, 2).reshape(bsz, -1)
+        output, _ = self.o_proj(attn_out)
+        return output
+
 
 class _FastARMLP(nn.Module):
     """SiLU-gated MLP, matching Qwen3/LLaMA MLP structure."""
@@ -174,6 +206,18 @@ class _FastARDecoderLayer(nn.Module):
         hidden_states = self.mlp(hidden_states)
         hidden_states = residual + hidden_states
         return hidden_states
+    
+    def forward_one(self, hidden_states, position_ids, k_cache, v_cache, cache_pos):
+        residual = hidden_states
+        hidden_states = self.input_layernorm(hidden_states)
+        hidden_states = self.self_attn.forward_one(hidden_states, position_ids, k_cache, v_cache, cache_pos)
+        hidden_states = residual + hidden_states
+
+        residual = hidden_states
+        hidden_states = self.post_attention_layernorm(hidden_states)
+        hidden_states = self.mlp(hidden_states)
+        hidden_states = residual + hidden_states
+        return hidden_states
 
 
 # ===================================================================
@@ -197,6 +241,18 @@ class FishSpeechFastARModel(nn.Module):
         hidden_states = inputs_embeds
         for layer in self.layers:
             hidden_states = layer(hidden_states, position_ids)
+        return hidden_states
+    
+    def forward_one(self, input_embed, position_ids, k_caches, v_caches, cache_pos):
+        hidden_states = input_embed
+        for layer_idx, layer in enumerate(self.layers):
+            hidden_states = layer.forward_one(
+                hidden_states,
+                position_ids,
+                k_caches[layer_idx],
+                v_caches[layer_idx],
+                cache_pos,
+            )
         return hidden_states
 
     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
@@ -324,7 +380,7 @@ class FishSpeechFastAR(nn.Module):
         ):
             return
         self._embed_buf = torch.zeros(bsz, max_seq, self._fast_dim, dtype=dtype, device=device)
-        self._pos_ids = torch.arange(max_seq, dtype=torch.long, device=device)
+        self._pos_ids = torch.arange(max_seq, dtype=torch.long, device=device).unsqueeze(0).expand(bsz, -1).contiguous()
         num_layers = self.config.num_hidden_layers
         num_kv_heads = self.config.num_key_value_heads
         head_dim = self.config.head_dim
@@ -396,6 +452,9 @@ class FishSpeechFastAR(nn.Module):
             self._compiled_model_fwd = self.model.forward
             logger.warning("Fish Speech Fast AR torch.compile fallback to eager after runtime failure: %s", exc)
             return self.model.forward(step_input, step_pos_ids)
+    
+    def _run_model_one(self, input_embed, step_pos_ids, cache_pos):
+        return self.model.forward_one(input_embed, step_pos_ids, self._k_cache, self._v_cache, cache_pos)
 
     @torch.inference_mode()
     def forward(
@@ -435,7 +494,7 @@ class FishSpeechFastAR(nn.Module):
         all_codes[:, 0] = semantic_code
 
         self._ensure_buffers(bsz, device, dtype)
-        self._setup_compile()
+        
 
         embed_buf = self._embed_buf
         pos_ids = self._pos_ids
@@ -462,15 +521,12 @@ class FishSpeechFastAR(nn.Module):
         # codebooks only have 1024 entries.  Truncate logits for steps > 0.
         residual_codebook_size = 1024
 
-        for step in range(1, num_cb):
-            seq_len = step + 1
-            step_input = embed_buf[:bsz, :seq_len, :]
-            # Use a dense 2D position tensor for every batch size; stride-0
-            # views from expand() were fragile under compiled execution.
-            step_pos_ids = pos_ids[:seq_len].unsqueeze(0).repeat(bsz, 1)
 
-            hidden_out = self._run_model(step_input, step_pos_ids, bsz)
-            logits = self.fast_output(self.fast_norm(hidden_out[:, -1, :]))
+        self._run_model_one(embed_buf[:bsz, 0, :], pos_ids[:bsz, 0], 0)
+
+        for step in range(1, num_cb):
+            hidden_out = self._run_model_one(embed_buf[:bsz, step, :], pos_ids[:bsz, step], step)
+            logits = self.fast_output(self.fast_norm(hidden_out))
 
             # Residual codebooks (step >= 1) only have 1024 entries.
             if step >= 1:
