@@ -33,6 +33,7 @@ from vllm.sequence import IntermediateTensors
 
 from vllm_omni.model_executor.models.output_templates import OmniOutput
 from vllm_omni.utils.speaker_cache import get_speaker_cache
+from vllm_omni.attention.fish_kvcache_backend import install_fish_kvcache_attn_backend
 
 from .configuration_fish_speech import FishSpeechConfig, FishSpeechFastARConfig, FishSpeechSlowARConfig
 from .dac_encoder import _load_dac_codec, encode_reference_audio_codes
@@ -199,6 +200,12 @@ class FishSpeechSlowARForConditionalGeneration(nn.Module):
 
         # Qwen3 transformer backbone.
         self.model = Qwen3Model(vllm_config=vllm_config, prefix=maybe_prefix(prefix, "model"))
+        from vllm_omni.attention.fish_kvcache_attn import is_fish_kvcache_attn_enabled
+
+        if is_fish_kvcache_attn_enabled():
+            from vllm_omni.attention.fish_kvcache_backend import install_fish_kvcache_attn_backend
+
+            install_fish_kvcache_attn_backend(self.model)
 
         # Fish Speech uses interleaved (GPT-J) RoPE, not NeoX style.
         # vLLM's Qwen3Attention defaults to NeoX (is_neox_style=True).
