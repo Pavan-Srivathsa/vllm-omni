@@ -2,15 +2,34 @@ from __future__ import annotations
 
 import os
 from typing import Any
-
+import threading
 import torch
 
 FISH_KVCACHE_SMALL_PATH_MAX_SEQ_LEN = 1024
+FISH_KVCACHE_LONG_SPLIT_TOKENS = 1024
+
+_WORKSPACE_CACHE: dict[tuple[Any, ...], tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = {}
+_WORKSPACE_CACHE_LOCK = threading.Lock()
 
 _FISH_KVCACHE_ATTN_ENV = "VLLM_OMNI_FISH_KVCACHE_ATTN"
 _ENABLED_VALUES = frozenset({"1", "true", "yes", "on", "required"})
 _DISABLED_VALUES = frozenset({"0", "false", "no", "off", "disabled", "disable"})
 _REQUIRED_VALUES = frozenset({"required"})
+
+
+
+def _triton_backend() -> Any:
+    from vllm_omni.attention import fish_kvcache_triton
+
+    return fish_kvcache_triton
+
+
+def is_available() -> bool:            # is Triton installed and working?
+    return _triton_backend().is_available()
+
+
+def load_error() -> Exception | None:  # if not, what went wrong?
+    return _triton_backend().load_error()
 
 
 # ---------- the switch ----------
@@ -56,7 +75,8 @@ def can_use_fish_kvcache_attn(
 ) -> bool:
     if not is_fish_kvcache_attn_enabled():
         return False
-
+    if not is_available():
+        return False
     # only the simple case: one new token per request, no special features
     if max_query_len != 1 or use_cascade or dcp_world_size != 1:
         return False
@@ -95,3 +115,90 @@ def can_use_fish_kvcache_attn(
 
     # each tensor sits in memory in one unbroken piece
     return all(t.is_contiguous() for t in (query, key_cache, value_cache, block_table, seq_lens))
+
+# ---------- the scratch space ----------
+def _is_cuda_graph_capturing() -> bool:
+    return bool(torch.cuda.is_current_stream_capturing())
+
+
+def _raise_workspace_capture_miss() -> None:
+    raise RuntimeError("Fish kvcache attention workspace was not prewarmed before CUDA graph capture")
+
+
+def _get_decode_workspace(
+    query: torch.Tensor,
+    max_seq_len: int,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    batch_size, num_q_heads, head_dim = query.shape
+
+    # short input: no shelf needed, use an empty one
+    if int(max_seq_len) <= FISH_KVCACHE_SMALL_PATH_MAX_SEQ_LEN:
+        key = (query.device.type, query.device.index, "empty")
+        partial_shapes = ((0,), (0,), (0,))
+    # long input: how many pieces, and how big is the shelf?
+    else:
+        num_splits = (int(max_seq_len) + FISH_KVCACHE_LONG_SPLIT_TOKENS - 1) // FISH_KVCACHE_LONG_SPLIT_TOKENS
+        key = (
+            query.device.type,
+            query.device.index,
+            int(batch_size),
+            int(num_q_heads),
+            int(head_dim),
+            int(num_splits),
+        )
+        partial_shapes = (
+            (num_splits, batch_size, num_q_heads),            # m
+            (num_splits, batch_size, num_q_heads),            # l
+            (num_splits, batch_size, num_q_heads, head_dim),  # acc
+        )
+
+    with _WORKSPACE_CACHE_LOCK:                    # one thread at a time
+        workspace = _WORKSPACE_CACHE.get(key)      # do we have this shelf?
+        if workspace is None:
+            if _is_cuda_graph_capturing():         # recording? too late
+                _raise_workspace_capture_miss()
+            workspace = (
+                torch.empty(partial_shapes[0], device=query.device, dtype=torch.float32),
+                torch.empty(partial_shapes[1], device=query.device, dtype=torch.float32),
+                torch.empty(partial_shapes[2], device=query.device, dtype=torch.float32),
+            )
+            _WORKSPACE_CACHE[key] = workspace      # keep it for next time
+        return workspace
+
+
+def prewarm_fish_kvcache_attn_workspace(
+    query: torch.Tensor,
+    max_seq_len: int,
+) -> None:
+    _get_decode_workspace(query, int(max_seq_len))
+
+
+# ---------- call the kernel ----------
+def fish_decode_kvcache_attn(
+    query: torch.Tensor,
+    key_cache: torch.Tensor,
+    value_cache: torch.Tensor,
+    block_table: torch.Tensor,
+    seq_lens: torch.Tensor,
+    out: torch.Tensor,
+    *,
+    scale: float,
+    max_seq_len: int,
+) -> torch.Tensor:
+    # get the shelf, then hand everything to the launcher
+    partial_m, partial_l, partial_acc = _get_decode_workspace(query, int(max_seq_len))
+    return _triton_backend().fish_decode_kvcache_attn_triton(
+        query,
+        key_cache,
+        value_cache,
+        block_table,
+        seq_lens,
+        out,
+        scale=float(scale),
+        max_seq_len=int(max_seq_len),
+        small_path_max_seq_len=FISH_KVCACHE_SMALL_PATH_MAX_SEQ_LEN,
+        long_split_tokens=FISH_KVCACHE_LONG_SPLIT_TOKENS,
+        partial_m=partial_m,
+        partial_l=partial_l,
+        partial_acc=partial_acc,
+    )
