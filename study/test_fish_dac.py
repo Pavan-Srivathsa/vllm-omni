@@ -33,6 +33,7 @@ with patch.dict(sys.modules, stand_ins):
     spec = importlib.util.spec_from_file_location("fish_dac", FILE)
     dac = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(dac)
+    dac.FishSpeechDACDecoder._codec_decode_takes_lengths = True
 
 
 class FakeCodec:
@@ -88,7 +89,6 @@ def test_box_limit_comes_from_settings():
     assert limit({}) == 0  # no setting, no limit
 
 
-
 def test_dac_opens_the_closed_box():
     decoder = object.__new__(dac.FishSpeechDACDecoder)
     decoder._codec = FakeCodec()
@@ -101,3 +101,11 @@ def test_dac_opens_the_closed_box():
     out = decoder.forward(ticket, runtime_additional_information=[{"codes": {"audio": box}}])
 
     assert out.multimodal_outputs["model_outputs"][0].tolist() == [7.0] * 4
+
+def test_smaller_numbers_only_when_asked():
+    def number_type(extra):
+        model = SimpleNamespace(model="fish", stage_connector_config={"extra": extra})
+        return dac.FishSpeechDACDecoder(vllm_config=SimpleNamespace(model_config=model))._dac_dtype
+
+    assert number_type({"fish_speech_dac_dtype": "fp16"}) == torch.float16
+    assert number_type({}) == torch.float32
