@@ -33,7 +33,6 @@ from vllm.sequence import IntermediateTensors
 
 from vllm_omni.model_executor.models.output_templates import OmniOutput
 from vllm_omni.utils.speaker_cache import get_speaker_cache
-from vllm_omni.attention.fish_kvcache_backend import install_fish_kvcache_attn_backend
 
 from .configuration_fish_speech import FishSpeechConfig, FishSpeechFastARConfig, FishSpeechSlowARConfig
 from .dac_encoder import _load_dac_codec, encode_reference_audio_codes
@@ -679,14 +678,19 @@ class FishSpeechSlowARForConditionalGeneration(nn.Module):
         past_hidden = last_talker_hidden.reshape(bsz, -1).to(dtype=torch.bfloat16, device=dev)
 
         # Run Fast AR to predict all num_codebooks codes.
+        do_sample = kwargs.get("do_sample")
+        temperature = kwargs.get("temperature")
+        top_k = kwargs.get("top_k")
+        top_p = kwargs.get("top_p")
         audio_codes = self.fast_ar(
             slow_ar_hidden=past_hidden,
             semantic_token_id=input_ids.reshape(bsz),
-            do_sample=True,
-            temperature=0.8,
-            top_k=30,
-            top_p=0.9,
+            do_sample=True if do_sample is None else bool(do_sample),
+            temperature=0.8 if temperature is None else float(temperature),
+            top_k=30 if top_k is None else int(top_k),
+            top_p=0.9 if top_p is None else float(top_p),
             seed=seed,
+            generator=kwargs.get("generator"),
         )  # [B, num_codebooks]
 
         # Add codebook embeddings to the input embedding (from preprocess).
