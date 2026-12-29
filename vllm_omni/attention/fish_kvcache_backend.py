@@ -257,6 +257,8 @@ def _forward_with_fish_kvcache(
                 _LONG_HIT_COUNT += 1
             else:
                 _SMALL_HIT_COUNT += 1
+            if _SMALL_HIT_COUNT + _LONG_HIT_COUNT == 1:
+                logger.warning("Fish fast kernel is running: max_seq_len=%s", dispatch_max_seq_len)
             fish_decode_kvcache_attn(
                 q,
                 key_cache,
