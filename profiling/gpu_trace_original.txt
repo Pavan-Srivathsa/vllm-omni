@@ -1,0 +1,178 @@
+TIMER  MARKED short_4                   949 frames   Fast AR  11.39 ms   whole step  25.87 ms
+TIMER  MARKED short_64                  245 frames   Fast AR  17.37 ms   whole step  41.46 ms
+TIMER  MARKED trace_4   while tracing    10 frames   Fast AR  14.99 ms   whole step  33.62 ms
+TIMER  MARKED trace_64  while tracing    10 frames   Fast AR  16.19 ms   whole step  40.22 ms
+TIMER  PLAIN  short_4                   950 frames   Fast AR  11.63 ms   whole step  26.80 ms
+TIMER  PLAIN  short_64                  248 frames   Fast AR  17.51 ms   whole step  42.65 ms
+TIMER  PLAIN  trace_4   while tracing    10 frames   Fast AR 132.27 ms   whole step 151.46 ms
+TIMER  PLAIN  trace_64  while tracing    10 frames   Fast AR  16.54 ms   whole step  41.45 ms
+
+================ PLAIN trace_64: 10 frames traced ================
+one frame: 2304 GPU jobs, working 14.29 ms, waiting between jobs 2.20 ms (13%)
+
+Top 15 GPU jobs
+                                                 GPU jobs   working   waiting    total        
+  nvjet_sm120_tst_mma_112x64x64_4_112x16x64_tmaAB_alignCD4_bz_TNNN       40   3.42 ms   0.01 ms  3.43 ms   20.8%
+  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::arra        1   0.00 ms   1.91 ms  1.91 ms   11.6%
+  nvjet_sm120_tst_mma_128x72x64_3_32x72x64_tmaAB_alignCD4_splitK_TNNN       40   1.87 ms   0.00 ms  1.87 ms   11.3%
+  nvjet_sm120_tst_mma_128x80x64_3_32x40x64_tmaAB_alignCD4_splitK_TNNN       40   1.20 ms   0.00 ms  1.20 ms    7.3%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFun      449   1.07 ms   0.05 ms  1.12 ms    6.8%
+  void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false, cutlass:       40   0.79 ms   0.00 ms  0.79 ms    4.8%
+  nvjet_sm120_tst_mma_128x64x64_4_32x32x64_tmaAB_alignCD4_splitK_TNNN       40   0.71 ms   0.00 ms  0.71 ms    4.3%
+  void (anonymous namespace)::softmax_warp_forward<c10::BFloat16, c10::BFloat16, float, 10, false, fal       27   0.64 ms   0.00 ms  0.64 ms    3.9%
+  void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_interna       49   0.57 ms   0.01 ms  0.58 ms    3.5%
+  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float,       89   0.56 ms   0.01 ms  0.57 ms    3.4%
+  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::MinMaxOps<c10        9   0.34 ms   0.00 ms  0.34 ms    2.0%
+  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::a      240   0.26 ms   0.03 ms  0.29 ms    1.7%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymou       50   0.26 ms   0.01 ms  0.27 ms    1.6%
+  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f      120   0.27 ms   0.00 ms  0.27 ms    1.6%
+  void at::native::bitonicSortKVInPlace<2, -1, 16, 16, c10::BFloat16, long, at::native::GTOp<c10::BFlo        9   0.22 ms   0.00 ms  0.22 ms    1.3%
+
+================ PLAIN trace_4: 10 frames traced ================
+one frame: 2313 GPU jobs, working 12.14 ms, waiting between jobs 2.30 ms (16%)
+
+Top 15 GPU jobs
+                                                 GPU jobs   working   waiting    total        
+  nvjet_sm120_tst_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_bz_TNNN       40   3.05 ms   0.01 ms  3.06 ms   21.2%
+  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::arra        1   0.00 ms   1.98 ms  1.98 ms   13.7%
+  nvjet_sm120_tst_mma_256x8x64_2_64x8x64_tmaAB_alignCD4_splitK_TNNN       40   1.62 ms   0.00 ms  1.62 ms   11.2%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFun      449   0.95 ms   0.05 ms  1.00 ms    6.9%
+  nvjet_sm120_tst_mma_320x8x64_2_80x8x64_tmaAB_alignCD4_splitK_TNNN       40   0.90 ms   0.00 ms  0.90 ms    6.3%
+  nvjet_sm120_tst_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_splitK_TNNN       49   0.76 ms   0.00 ms  0.76 ms    5.3%
+  void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false, cutlass:       40   0.74 ms   0.00 ms  0.74 ms    5.1%
+  void (anonymous namespace)::softmax_warp_forward<c10::BFloat16, c10::BFloat16, float, 10, false, fal       27   0.65 ms   0.00 ms  0.65 ms    4.5%
+  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float,       89   0.32 ms   0.01 ms  0.33 ms    2.3%
+  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::a      240   0.24 ms   0.03 ms  0.27 ms    1.9%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymou       50   0.24 ms   0.01 ms  0.24 ms    1.7%
+  void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, -1,       40   0.23 ms   0.00 ms  0.24 ms    1.6%
+  void at::native::bitonicSortKVInPlace<2, -1, 16, 16, c10::BFloat16, long, at::native::GTOp<c10::BFlo        9   0.22 ms   0.00 ms  0.22 ms    1.6%
+  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f      129   0.20 ms   0.02 ms  0.22 ms    1.5%
+  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB       79   0.19 ms   0.01 ms  0.20 ms    1.4%
+
+================ MARKED trace_64: 10 frames traced ================
+one frame: 2304 GPU jobs, working 13.13 ms, waiting between jobs 0.29 ms (2%)
+our 518 markers added 2.27 ms, left out of the tables
+
+By area of the code
+                                                 GPU jobs   working   waiting    total        
+  MLP (lines 185-190)                                 560   6.30 ms   0.06 ms  6.36 ms   47.4%
+  attention (lines 127-162)                          1320   5.08 ms   0.14 ms  5.23 ms   38.9%
+  pick the code (lines 546-566)                       387   1.68 ms   0.06 ms  1.75 ms   13.0%
+  main loop (lines 502-542, 568-571)                   24   0.04 ms   0.02 ms  0.07 ms    0.5%
+  after the Fast AR (slow_ar.py 681-697)               13   0.03 ms   0.00 ms  0.03 ms    0.2%
+
+Every part
+                                                 GPU jobs   working   waiting    total        
+  MLP: matrix multiply                                120   5.27 ms   0.01 ms  5.28 ms   39.3%
+  attention: matrix multiply                          160   2.19 ms   0.00 ms  2.19 ms   16.3%
+  attention: RoPE (position)                          680   1.47 ms   0.09 ms  1.56 ms   11.6%
+  pick the code: top-k, top-p and random draw         306   1.38 ms   0.05 ms  1.44 ms   10.7%
+  MLP: RMSNorm                                        320   0.67 ms   0.04 ms  0.71 ms    5.3%
+  attention: RMSNorm                                  320   0.66 ms   0.04 ms  0.70 ms    5.2%
+  attention: look back at earlier codes                40   0.56 ms   0.00 ms  0.56 ms    4.2%
+  MLP: SiLU and multiply                               80   0.30 ms   0.01 ms  0.31 ms    2.3%
+  attention: write to KV cache                         80   0.15 ms   0.01 ms  0.16 ms    1.2%
+  pick the code: RMSNorm                               72   0.15 ms   0.01 ms  0.16 ms    1.2%
+  pick the code: matrix multiply                        9   0.15 ms   0.00 ms  0.15 ms    1.1%
+  MLP: add back                                        40   0.06 ms   0.00 ms  0.06 ms    0.5%
+  attention: add back                                  40   0.05 ms   0.00 ms  0.06 ms    0.4%
+  main loop: look up the code                          18   0.03 ms   0.00 ms  0.04 ms    0.3%
+  main loop: set up                                     6   0.01 ms   0.02 ms  0.03 ms    0.2%
+  after the Fast AR: build next Slow AR input          13   0.03 ms   0.00 ms  0.03 ms    0.2%
+
+Each small step (0 only fills the KV cache, 1 to 9 each make a code)
+                                                 GPU jobs   working   waiting    total        
+  set up                                                8   0.01 ms   0.02 ms  0.03 ms    0.3%
+  small step 0                                        188   1.14 ms   0.02 ms  1.16 ms    8.6%
+  small step 1                                        233   1.49 ms   0.03 ms  1.52 ms   11.3%
+  small step 2                                        233   1.28 ms   0.03 ms  1.30 ms    9.7%
+  small step 3                                        233   1.31 ms   0.03 ms  1.33 ms    9.9%
+  small step 4                                        233   1.31 ms   0.03 ms  1.34 ms   10.0%
+  small step 5                                        233   1.28 ms   0.03 ms  1.31 ms    9.7%
+  small step 6                                        233   1.28 ms   0.03 ms  1.31 ms    9.7%
+  small step 7                                        233   1.37 ms   0.03 ms  1.40 ms   10.4%
+  small step 8                                        233   1.28 ms   0.03 ms  1.31 ms    9.7%
+  small step 9                                        231   1.36 ms   0.03 ms  1.39 ms   10.3%
+  after                                                13   0.03 ms   0.00 ms  0.03 ms    0.2%
+
+Top 15 GPU jobs
+                                                 GPU jobs   working   waiting    total        
+  nvjet_sm120_tst_mma_112x64x64_4_112x16x64_tmaAB_alignCD4_bz_TNNN       40   3.25 ms   0.01 ms  3.26 ms   24.3%
+  nvjet_sm120_tst_mma_128x72x64_3_32x72x64_tmaAB_alignCD4_splitK_TNNN       40   1.94 ms   0.00 ms  1.94 ms   14.4%
+  nvjet_sm120_tst_mma_128x80x64_3_32x40x64_tmaAB_alignCD4_splitK_TNNN       40   1.17 ms   0.00 ms  1.17 ms    8.7%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFun      449   0.96 ms   0.06 ms  1.02 ms    7.6%
+  nvjet_sm120_tst_mma_128x64x64_4_32x32x64_tmaAB_alignCD4_splitK_TNNN       40   0.74 ms   0.00 ms  0.74 ms    5.5%
+  void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_interna       49   0.57 ms   0.01 ms  0.58 ms    4.3%
+  void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false, cutlass:       40   0.56 ms   0.00 ms  0.56 ms    4.2%
+  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float,       89   0.48 ms   0.01 ms  0.49 ms    3.7%
+  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f      120   0.35 ms   0.00 ms  0.35 ms    2.6%
+  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::a      240   0.26 ms   0.03 ms  0.28 ms    2.1%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymou       50   0.26 ms   0.01 ms  0.27 ms    2.0%
+  void at::native::bitonicSortKVInPlace<2, -1, 16, 16, c10::BFloat16, long, at::native::GTOp<c10::BFlo        9   0.22 ms   0.00 ms  0.22 ms    1.6%
+  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB       79   0.20 ms   0.01 ms  0.21 ms    1.6%
+  void (anonymous namespace)::softmax_warp_forward<c10::BFloat16, c10::BFloat16, float, 10, false, fal       27   0.20 ms   0.00 ms  0.20 ms    1.5%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_co       90   0.18 ms   0.01 ms  0.19 ms    1.4%
+
+================ MARKED trace_4: 10 frames traced ================
+one frame: 2313 GPU jobs, working 11.27 ms, waiting between jobs 0.31 ms (3%)
+our 518 markers added 2.82 ms, left out of the tables
+
+By area of the code
+                                                 GPU jobs   working   waiting    total        
+  MLP (lines 185-190)                                 560   5.46 ms   0.06 ms  5.53 ms   47.8%
+  attention (lines 127-162)                          1320   3.94 ms   0.14 ms  4.08 ms   35.3%
+  pick the code (lines 546-566)                       396   1.78 ms   0.06 ms  1.85 ms   16.0%
+  main loop (lines 502-542, 568-571)                   24   0.06 ms   0.03 ms  0.09 ms    0.8%
+  after the Fast AR (slow_ar.py 681-697)               13   0.02 ms   0.00 ms  0.03 ms    0.2%
+
+Every part
+                                                 GPU jobs   working   waiting    total        
+  MLP: matrix multiply                                120   4.63 ms   0.02 ms  4.65 ms   40.1%
+  attention: matrix multiply                          160   1.75 ms   0.01 ms  1.76 ms   15.2%
+  pick the code: top-k, top-p and random draw         306   1.51 ms   0.05 ms  1.56 ms   13.5%
+  attention: RoPE (position)                          680   1.13 ms   0.07 ms  1.20 ms   10.4%
+  attention: RMSNorm                                  320   0.56 ms   0.03 ms  0.60 ms    5.1%
+  MLP: RMSNorm                                        320   0.55 ms   0.03 ms  0.58 ms    5.0%
+  attention: look back at earlier codes                40   0.31 ms   0.00 ms  0.31 ms    2.7%
+  MLP: SiLU and multiply                               80   0.23 ms   0.01 ms  0.24 ms    2.1%
+  attention: write to KV cache                         80   0.15 ms   0.01 ms  0.16 ms    1.4%
+  pick the code: matrix multiply                       18   0.15 ms   0.00 ms  0.16 ms    1.3%
+  pick the code: RMSNorm                               72   0.12 ms   0.01 ms  0.13 ms    1.1%
+  attention: add back                                  40   0.05 ms   0.00 ms  0.06 ms    0.5%
+  MLP: add back                                        40   0.05 ms   0.00 ms  0.05 ms    0.5%
+  main loop: look up the code                          18   0.05 ms   0.00 ms  0.05 ms    0.4%
+  main loop: set up                                     6   0.01 ms   0.03 ms  0.04 ms    0.3%
+  after the Fast AR: build next Slow AR input          13   0.02 ms   0.00 ms  0.03 ms    0.2%
+
+Each small step (0 only fills the KV cache, 1 to 9 each make a code)
+                                                 GPU jobs   working   waiting    total        
+  set up                                                8   0.01 ms   0.03 ms  0.05 ms    0.4%
+  small step 0                                        188   0.93 ms   0.02 ms  0.95 ms    8.2%
+  small step 1                                        234   1.10 ms   0.03 ms  1.13 ms    9.7%
+  small step 2                                        234   1.07 ms   0.03 ms  1.10 ms    9.5%
+  small step 3                                        234   1.17 ms   0.03 ms  1.19 ms   10.3%
+  small step 4                                        234   1.07 ms   0.03 ms  1.10 ms    9.5%
+  small step 5                                        234   1.18 ms   0.03 ms  1.20 ms   10.4%
+  small step 6                                        234   1.07 ms   0.03 ms  1.09 ms    9.5%
+  small step 7                                        234   1.31 ms   0.03 ms  1.34 ms   11.6%
+  small step 8                                        234   1.28 ms   0.03 ms  1.31 ms   11.3%
+  small step 9                                        232   1.07 ms   0.03 ms  1.09 ms    9.4%
+  after                                                13   0.02 ms   0.00 ms  0.03 ms    0.2%
+
+Top 15 GPU jobs
+                                                 GPU jobs   working   waiting    total        
+  nvjet_sm120_tst_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_bz_TNNN       40   2.85 ms   0.01 ms  2.86 ms   24.7%
+  nvjet_sm120_tst_mma_256x8x64_2_64x8x64_tmaAB_alignCD4_splitK_TNNN       40   1.73 ms   0.00 ms  1.73 ms   14.9%
+  nvjet_sm120_tst_mma_320x8x64_2_80x8x64_tmaAB_alignCD4_splitK_TNNN       40   1.01 ms   0.00 ms  1.01 ms    8.7%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFun      449   0.93 ms   0.05 ms  0.98 ms    8.5%
+  nvjet_sm120_tst_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_splitK_TNNN       49   0.75 ms   0.00 ms  0.75 ms    6.5%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymou       50   0.42 ms   0.01 ms  0.42 ms    3.7%
+  void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false, cutlass:       40   0.31 ms   0.00 ms  0.31 ms    2.7%
+  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::a      240   0.24 ms   0.03 ms  0.27 ms    2.3%
+  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float,       89   0.24 ms   0.01 ms  0.25 ms    2.1%
+  void at::native::bitonicSortKVInPlace<2, -1, 16, 16, c10::BFloat16, long, at::native::GTOp<c10::BFlo        9   0.22 ms   0.00 ms  0.22 ms    1.9%
+  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f      129   0.19 ms   0.02 ms  0.22 ms    1.9%
+  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorB       79   0.20 ms   0.01 ms  0.21 ms    1.8%
+  void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, -1,       40   0.20 ms   0.00 ms  0.20 ms    1.8%
+  void (anonymous namespace)::softmax_warp_forward<c10::BFloat16, c10::BFloat16, float, 10, false, fal       27   0.19 ms   0.00 ms  0.20 ms    1.7%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_co       90   0.17 ms   0.01 ms  0.18 ms    1.6%

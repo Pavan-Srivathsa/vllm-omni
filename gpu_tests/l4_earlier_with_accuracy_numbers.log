@@ -1,0 +1,557 @@
+NVIDIA L4, 620.70.10, 23034 MiB
+== baseline (unchanged package)
+baseline package: /usr/local/lib/python3.12/dist-packages/vllm_omni/__init__.py
+Priority not set for op rms_norm, using native implementation.
+Priority not set for op rotary_embedding, using native implementation.
+baseline saved: <results>/baseline.npz {'seed0': (4, 10), 'seed1': (4, 10), 'seed2': (4, 10), 'seed3': (4, 10)}
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /usr/bin/python3 -m pip install --upgrade pip
+== fallback (new code on PYTHONPATH)
+/usr/local/lib/python3.12/dist-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /opt/newcode
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, platformdirs-4.16.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 37 items
+
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_atd.yaml] PASSED [  2%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_omni.yaml] PASSED [  5%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_omni_thinker.yaml] PASSED [  8%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_qwen3_omni.yaml] PASSED [ 10%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_qwen3_omni_2gpu.yaml] PASSED [ 13%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_qwen3_omni_high_concurrency_dual_gpu.yaml] PASSED [ 16%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_qwen3_omni_high_concurrency_single_gpu.yaml] PASSED [ 18%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_realtime_duplex_drama3.yaml] PASSED [ 21%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_realtime_duplex_qwen3_tts.yaml] PASSED [ 24%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_no_shipped_yaml_turns_it_on[fish_realtime_duplex_s2_pro.yaml] PASSED [ 27%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_yaml_overlay_sets_it[True] PASSED [ 29%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_yaml_overlay_sets_it[False] PASSED [ 32%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_it_is_read_like_the_qwen_options PASSED [ 35%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_a_value_that_is_not_true_or_false_is_rejected[true] PASSED [ 37%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_a_value_that_is_not_true_or_false_is_rejected[maybe] PASSED [ 40%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_a_value_that_is_not_true_or_false_is_rejected[1] PASSED [ 43%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_a_value_that_is_not_true_or_false_is_rejected[0] PASSED [ 45%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_a_value_that_is_not_true_or_false_is_rejected[None] PASSED [ 48%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_switch_off_builds_nothing[options0] PASSED [ 51%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_switch_off_builds_nothing[options1] PASSED [ 54%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_supported_model_builds_with_the_scheduler_capacity PASSED [ 56%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_unsupported_setup_uses_the_original_path[other_gpu-not an NVIDIA CUDA GPU] PASSED [ 59%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_unsupported_setup_uses_the_original_path[no_triton-Triton is not available] PASSED [ 62%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_unsupported_setup_uses_the_original_path[fp32-weights are not BF16] PASSED [ 64%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_unsupported_setup_uses_the_original_path[qk_norm-attention has q/k norm] PASSED [ 67%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_unsupported_setup_uses_the_original_path[projection-Slow AR and Fast AR widths differ] PASSED [ 70%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_amd_reports_cuda_devices_but_is_not_nvidia[True-cuda-True] PASSED [ 72%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_amd_reports_cuda_devices_but_is_not_nvidia[False-cuda-False] PASSED [ 75%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_amd_reports_cuda_devices_but_is_not_nvidia[True-cpu-False] PASSED [ 78%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_request_the_kernels_do_not_cover_uses_the_original_path[sampling0-2-sampling off or temperature 0] PASSED [ 81%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_request_the_kernels_do_not_cover_uses_the_original_path[sampling1-2-sampling off or temperature 0] PASSED [ 83%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_request_the_kernels_do_not_cover_uses_the_original_path[sampling2-3-batch larger than the fused cache] PASSED [ 86%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_reload_refreshes_the_tensors_a_captured_graph_reads PASSED [ 89%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_bad_logits_fail_like_multinomial[bad0] PASSED [ 91%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_bad_logits_fail_like_multinomial[bad1] PASSED [ 94%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_bad_logits_fail_like_multinomial[bad2] PASSED [ 97%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_fallback.py::test_a_frame_with_nan_logits_fails PASSED [100%]
+
+---- generated xml file: <results>/fallback.xml ----
+--- Running Summary
+============================== 37 passed in 1.27s ==============================
+== random_weights (new code on PYTHONPATH)
+/usr/local/lib/python3.12/dist-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /opt/newcode
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, platformdirs-4.16.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_logits_and_cache_are_as_close_to_fp32_as_the_original[1] PASSED [ 10%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_logits_and_cache_are_as_close_to_fp32_as_the_original[3] PASSED [ 20%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_logits_and_cache_are_as_close_to_fp32_as_the_original[16] PASSED [ 30%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_run_draws_codes_the_sampling_rules_allow PASSED [ 40%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_draws_follow_the_exact_probabilities[30-0.9] PASSED [ 50%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_draws_follow_the_exact_probabilities[0-0.9] PASSED [ 60%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_draws_follow_the_exact_probabilities[30-1.0] PASSED [ 70%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_draws_follow_the_exact_probabilities[0-1.0] PASSED [ 80%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_one_user_gets_the_same_logits_alone_and_in_a_batch PASSED [ 90%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar_random_weights.py::test_captured_graph_uses_reloaded_weights PASSED [100%]
+
+- generated xml file: <results>/random_weights.xml -
+--- Running Summary
+============================= 10 passed in 11.61s ==============================
+== real_weights (new code on PYTHONPATH)
+/usr/local/lib/python3.12/dist-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /opt/newcode
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, platformdirs-4.16.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_math_error_vs_fp32[1] PASSED [  6%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_math_error_vs_fp32[4] PASSED [ 12%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_math_error_vs_fp32[15] PASSED [ 18%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_math_error_vs_fp32[16] PASSED [ 25%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_math_error_vs_fp32[64] PASSED [ 31%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_best_code_agreement PASSED [ 37%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_kv_cache_matchesoriginal_logits PASSED [ 43%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_sampling_distribution[30-0.9] PASSED [ 50%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_sampling_distribution[0-0.9] PASSED [ 56%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_sampling_distribution[30-1.0] PASSED [ 62%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_sampling_distribution[0-1.0] PASSED [ 68%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_one_user_same_in_batch PASSED [ 75%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_cuda_graph_replay PASSED [ 81%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_switch_off_matchesoriginal_logits PASSED [ 87%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_switch_on PASSED [ 93%]
+../newcode/tests/model_executor/models/fish_speech/test_fused_fast_ar.py::test_speed_and_kernel_count PASSED [100%]
+
+-- generated xml file: <results>/real_weights.xml --
+--- Running Summary
+======================== 16 passed in 74.29s (0:01:14) =========================
+== GPU jobs with and without the NaN check
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-29 23:52:03 339:339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-29 23:52:04 339:339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-29 23:52:04 339:339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-29 23:52:04 339:339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-29 23:52:04 339:339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+GPU jobs per frame: {"with_nan_check_1": 255, "without_nan_check_1": 247, "with_nan_check_16": 256, "without_nan_check_16": 248, "with_nan_check_64": 256, "without_nan_check_64": 248}
+== totals
+fallback        passed  37  failed   0  skipped   0
+random_weights  passed  10  failed   0  skipped   0
+real_weights    passed  16  failed   0  skipped   0
+== report.json
+{
+  "1_math": {
+    "1": {
+      "old": [
+        0.08533961325883865,
+        0.09177999198436737,
+        0.08260755985975266,
+        0.08029798418283463,
+        0.07235672324895859,
+        0.06949280947446823,
+        0.07387091219425201,
+        0.07601345330476761,
+        0.07386410236358643
+      ],
+      "new": [
+        0.07221885770559311,
+        0.07881122827529907,
+        0.07512662559747696,
+        0.06809639930725098,
+        0.06551773101091385,
+        0.060841403901576996,
+        0.06327729672193527,
+        0.06365323066711426,
+        0.06382209807634354
+      ]
+    },
+    "4": {
+      "old": [
+        0.08055652678012848,
+        0.08685041964054108,
+        0.08185949176549911,
+        0.07939904928207397,
+        0.07279072701931,
+        0.06536198407411575,
+        0.0721316784620285,
+        0.07244307547807693,
+        0.07086942344903946
+      ],
+      "new": [
+        0.0705566480755806,
+        0.074144147336483,
+        0.06934422999620438,
+        0.06667080521583557,
+        0.06378155201673508,
+        0.05817112699151039,
+        0.062372252345085144,
+        0.06388334929943085,
+        0.06210874393582344
+      ]
+    },
+    "15": {
+      "old": [
+        0.07932094484567642,
+        0.0902160257101059,
+        0.08370950818061829,
+        0.07999292761087418,
+        0.07789212465286255,
+        0.07290592789649963,
+        0.07357911020517349,
+        0.07312802225351334,
+        0.07423251122236252
+      ],
+      "new": [
+        0.07109551131725311,
+        0.07618959993124008,
+        0.0723823681473732,
+        0.07075105607509613,
+        0.06743422150611877,
+        0.06194739788770676,
+        0.06355861574411392,
+        0.06501932442188263,
+        0.06525131314992905
+      ]
+    },
+    "16": {
+      "old": [
+        0.08201444894075394,
+        0.08919170498847961,
+        0.08158456534147263,
+        0.07986066490411758,
+        0.07511862367391586,
+        0.07047947496175766,
+        0.07132373005151749,
+        0.07278331369161606,
+        0.07075150310993195
+      ],
+      "new": [
+        0.07376944273710251,
+        0.07471489906311035,
+        0.07185858488082886,
+        0.07136202603578568,
+        0.06703361123800278,
+        0.0594593845307827,
+        0.06061459332704544,
+        0.06264074146747589,
+        0.062310196459293365
+      ]
+    },
+    "64": {
+      "old": [
+        0.0840531513094902,
+        0.08683616667985916,
+        0.08344990015029907,
+        0.08226021379232407,
+        0.07793354988098145,
+        0.06879346072673798,
+        0.07307110726833344,
+        0.07237270474433899,
+        0.0725906640291214
+      ],
+      "new": [
+        0.07913424074649811,
+        0.07610730826854706,
+        0.07570663839578629,
+        0.07335994392633438,
+        0.06624104082584381,
+        0.058363176882267,
+        0.06382635235786438,
+        0.06406442821025848,
+        0.06321132183074951
+      ]
+    }
+  },
+  "2_best_code": {
+    "old_matches_fp32": 0.963975727558136,
+    "new_matches_fp32": 0.9673393964767456,
+    "new_matches_old": 0.9546440839767456
+  },
+  "3_kv_cache": [
+    {
+      "tensor": "k",
+      "layer": 0,
+      "old": 0.0013031039852648973,
+      "new": 0.0011012357426807284,
+      "new_vs_old": 0.00140382070094347,
+      "size": 0.45774394273757935
+    },
+    {
+      "tensor": "k",
+      "layer": 1,
+      "old": 0.00701943039894104,
+      "new": 0.006079793442040682,
+      "new_vs_old": 0.008993959985673428,
+      "size": 0.715260922908783
+    },
+    {
+      "tensor": "k",
+      "layer": 2,
+      "old": 0.00812823511660099,
+      "new": 0.007175291422754526,
+      "new_vs_old": 0.010511661879718304,
+      "size": 0.7171043753623962
+    },
+    {
+      "tensor": "k",
+      "layer": 3,
+      "old": 0.009914989583194256,
+      "new": 0.008788763545453548,
+      "new_vs_old": 0.012983396649360657,
+      "size": 0.6710033416748047
+    },
+    {
+      "tensor": "v",
+      "layer": 0,
+      "old": 0.00110389303881675,
+      "new": 0.0010256512323394418,
+      "new_vs_old": 0.0012466170592233539,
+      "size": 0.3553747832775116
+    },
+    {
+      "tensor": "v",
+      "layer": 1,
+      "old": 0.0071177068166434765,
+      "new": 0.0062352740205824375,
+      "new_vs_old": 0.009134861640632153,
+      "size": 0.6945107579231262
+    },
+    {
+      "tensor": "v",
+      "layer": 2,
+      "old": 0.013156953267753124,
+      "new": 0.011651347391307354,
+      "new_vs_old": 0.017055733129382133,
+      "size": 1.0960979461669922
+    },
+    {
+      "tensor": "v",
+      "layer": 3,
+      "old": 0.01299182791262865,
+      "new": 0.011582138016819954,
+      "new_vs_old": 0.017010537907481194,
+      "size": 0.9941883087158203
+    }
+  ],
+  "4_sampling": {
+    "top_k=30,top_p=0.9": {
+      "rows": 27,
+      "draws_per_row": 200000,
+      "codes_kept_per_row": [
+        6,
+        3,
+        6,
+        7,
+        3,
+        2,
+        6,
+        14,
+        1,
+        5,
+        13,
+        1,
+        8,
+        19,
+        2,
+        3,
+        15,
+        7,
+        4,
+        17,
+        1,
+        1,
+        15,
+        4,
+        4,
+        8,
+        3
+      ],
+      "draws_outside_allowed": 0,
+      "largest_gap": 0.002550814261636669,
+      "largest_gap_minus_limit": -0.0002,
+      "old_code_distance_from_exact": 0.06606135917518059,
+      "new_code_distance_from_exact": 0.0031870561699189814
+    },
+    "top_k=0,top_p=0.9": {
+      "rows": 27,
+      "draws_per_row": 200000,
+      "codes_kept_per_row": [
+        7,
+        3,
+        6,
+        7,
+        3,
+        2,
+        7,
+        17,
+        1,
+        5,
+        22,
+        1,
+        8,
+        58,
+        2,
+        3,
+        31,
+        10,
+        4,
+        35,
+        1,
+        1,
+        23,
+        4,
+        4,
+        12,
+        3
+      ],
+      "draws_outside_allowed": 0,
+      "largest_gap": 0.002550814261636669,
+      "largest_gap_minus_limit": -0.0002,
+      "old_code_distance_from_exact": 0.06606135917518059,
+      "new_code_distance_from_exact": 0.005488924481403062
+    },
+    "top_k=30,top_p=1.0": {
+      "rows": 27,
+      "draws_per_row": 200000,
+      "codes_kept_per_row": [
+        33,
+        32,
+        30,
+        30,
+        30,
+        31,
+        31,
+        31,
+        31,
+        30,
+        31,
+        30,
+        30,
+        30,
+        31,
+        30,
+        31,
+        30,
+        31,
+        32,
+        32,
+        31,
+        31,
+        31,
+        30,
+        30,
+        30
+      ],
+      "draws_outside_allowed": 0,
+      "largest_gap": 0.0018955104803879408,
+      "largest_gap_minus_limit": -0.0002,
+      "old_code_distance_from_exact": 0.0010949876061075606,
+      "new_code_distance_from_exact": 0.004212869029157027
+    },
+    "top_k=0,top_p=1.0": {
+      "rows": 27,
+      "draws_per_row": 200000,
+      "codes_kept_per_row": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "draws_outside_allowed": 0,
+      "largest_gap": 0.0022076543142822147,
+      "largest_gap_minus_limit": -0.0001977518673899327,
+      "old_code_distance_from_exact": 0.0011788712393888587,
+      "new_code_distance_from_exact": 0.009850471339650599
+    }
+  },
+  "5_alone_vs_batch": {
+    "difference": [
+      0.06859491765499115,
+      0.057577945291996,
+      0.05194001644849777,
+      0.05106043815612793,
+      0.04331419616937637,
+      0.039334461092948914,
+      0.04091557487845421,
+      0.04038356989622116,
+      0.040419697761535645
+    ],
+    "error_against_fp32": [
+      0.07031139731407166,
+      0.07610493153333664,
+      0.07146916538476944,
+      0.06849818676710129,
+      0.06768631935119629,
+      0.05897577479481697,
+      0.06422103941440582,
+      0.06985878199338913,
+      0.06664042174816132
+    ]
+  },
+  "6_cuda_graph": {
+    "replay_vs_eager_max_diff": 0.0,
+    "old_vs_new_inputs_max_diff": 38.25,
+    "codes_changed_between_replays": [
+      48,
+      55
+    ]
+  },
+  "7_switch_off_identical": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "7b_switch_on": true,
+  "8_speed_hint": {
+    "old_1": {
+      "ms": 41.102072000001044,
+      "gpu_kernels": 2105
+    },
+    "new_1": {
+      "ms": 29.802117999992106,
+      "gpu_kernels": 255
+    },
+    "old_16": {
+      "ms": 52.58402399999795,
+      "gpu_kernels": 2134
+    },
+    "new_16": {
+      "ms": 31.3373209999952,
+      "gpu_kernels": 256
+    },
+    "old_64": {
+      "ms": 53.423926999982996,
+      "gpu_kernels": 2134
+    },
+    "new_64": {
+      "ms": 35.13421200000266,
+      "gpu_kernels": 256
+    }
+  }
+}
+ALL TESTS PASSED

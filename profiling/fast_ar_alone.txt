@@ -1,0 +1,37 @@
+Priority not set for op rms_norm, using native implementation.
+Priority not set for op rotary_embedding, using native implementation.
+USDT:2026-12-30 06:47:14 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:14 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:15 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:16 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:16 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:16 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:16 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:16 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:17 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:17 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:18 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:18 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:18 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:18 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:19 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:19 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 06:47:20 4:4 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 06:47:20 4:4 SyncActivityProfilerHandler.cpp:46] profiler_stop
+with and without the check: same codes for the same seed
+
+Part A: one frame of the Fast AR in a CUDA graph, 300 launches each in mixed order. All times in ms.
+users version     median    mean     p10     p90  launch call  GPU jobs  wait after previous job  wait after launch
+    1 original     11.00   11.00   10.99   11.01         0.01      2270                     0.01              -0.00
+    1 with          5.62    5.63    5.61    5.63         0.01       346                     0.00              -0.00
+    1 without       5.61    5.61    5.61    5.62         0.01       337                     0.00              -0.01
+   16 original     12.41   12.41   12.40   12.42         0.01      2301                     0.01              -0.00
+   16 with          5.95    5.95    5.94    5.95         0.01       378                     0.00              -0.00
+   16 without       5.94    5.94    5.94    5.95         0.01       369                     0.01              -0.00
+   64 original     13.53   13.53   13.52   13.55         0.01      2292                     0.01              -0.01
+   64 with          6.79    6.79    6.78    6.80         0.01       378                     0.01              -0.00
+   64 without       6.77    6.77    6.77    6.78         0.01       369                     0.00              -0.00
+    1 users: removing the check saves 0.01 ms per frame; fused without it is 1.96x the original
+   16 users: removing the check saves 0.01 ms per frame; fused without it is 2.09x the original
+   64 users: removing the check saves 0.01 ms per frame; fused without it is 2.00x the original
+PART A DID NOT PASS: the rule is at least 1.0 ms saved at every user count

@@ -1,0 +1,98 @@
+== on_server1
+FISH GPU {"time": 1798752942.724706, "pid": 20, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798752962.353914, "pid": 81, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798752967.5004916, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 812, "reserved_mib": 814}
+FISH GPU {"time": 1798752972.503695, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 852, "reserved_mib": 870}
+(StageEngineCoreProc_stage0_replica0 pid=81) INFO 12-31 21:36:13 [fish_kvcache_backend.py:414] Installed Fish decode-only kvcache attention backend on 36 attention layers
+FISH CODE /opt/fish/code/vllm_omni/__init__.py
+FISH GPU {"time": 1798752978.3800745, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 9540, "reserved_mib": 9578}
+FISH GPU {"time": 1798752989.7872903, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 12067, "reserved_mib": 12184}
+(StageEngineCoreProc_stage0_replica0 pid=81) INFO 12-31 21:36:39 [fish_speech_fast_ar.py:460] Fish Speech Fast AR fused path enabled (capacity 64)
+FISH GPU {"time": 1798752999.9665906, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 12067, "reserved_mib": 12188}
+(StageEngineCoreProc_stage0_replica0 pid=81) INFO 12-31 21:36:41 [model_runner.py:472] Model loading took 11.4 GiB memory and 34.562496 seconds
+FISH GPU {"time": 1798753005.7362082, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 11792, "reserved_mib": 11808}
+FISH GPU {"time": 1798753026.3903074, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 12992, "reserved_mib": 13856}
+FISH GPU {"time": 1798753031.3948214, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 12992, "reserved_mib": 13858}
+FISH GPU {"time": 1798753036.4004004, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 12276, "reserved_mib": 12338}
+FISH GPU {"time": 1798753046.9152958, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 11794, "reserved_mib": 13858}
+FISH GPU {"time": 1798753051.9194465, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 11928, "reserved_mib": 13864}
+FISH GPU {"time": 1798753056.9226935, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 11928, "reserved_mib": 13866}
+FISH GPU {"time": 1798753062.785136, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 11798, "reserved_mib": 11812}
+(StageEngineCoreProc_stage0_replica0 pid=81) INFO 12-31 21:37:47 [kv_cache_utils.py:1200] GPU KV cache size: 396,288 tokens, Maximum concurrency for 16,384 tokens per request: 24.19x
+(StageEngineCoreProc_stage0_replica0 pid=81) INFO 12-31 21:37:47 [extensible_kv_cache.py:577] Extended KV cache to 6192 blocks (54.42 GiB).
+FISH GPU {"time": 1798753069.2741609, "pid": 81, "name": "VLLM::StageEngi", "allocated_mib": 12996, "reserved_mib": 13860}
+FISH GPU {"time": 1798753079.7687762, "pid": 279, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798753085.320408, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 0, "reserved_mib": 2}
+(StageEngineCoreProc_stage1_replica0 pid=279) INFO 12-31 21:38:08 [model_runner.py:472] Model loading took 0.0 GiB memory and 3.386856 seconds
+FISH GPU {"time": 1798753091.4708476, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 40, "reserved_mib": 62}
+FISH GPU {"time": 1798753146.4987013, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 413, "reserved_mib": 420}
+FISH GPU {"time": 1798753156.5052216, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 445, "reserved_mib": 452}
+FISH GPU {"time": 1798753161.508433, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 1104, "reserved_mib": 1966}
+FISH GPU {"time": 1798753166.5116742, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 1120, "reserved_mib": 2158}
+FISH GPU {"time": 1798753336.5822835, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 1124, "reserved_mib": 2158}
+FISH GPU {"time": 1798753351.585494, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 1124, "reserved_mib": 2160}
+FISH GPU {"time": 1798753546.667897, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 1124, "reserved_mib": 2354}
+FISH GPU {"time": 1798753551.6715734, "pid": 279, "name": "VLLM::StageEngi", "allocated_mib": 1126, "reserved_mib": 2354}
+== off_server1
+FISH GPU {"time": 1798753659.8394392, "pid": 1217, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798753678.847357, "pid": 1278, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+(StageEngineCoreProc_stage0_replica0 pid=1278) INFO 12-31 21:48:02 [fish_kvcache_backend.py:414] Installed Fish decode-only kvcache attention backend on 36 attention layers
+FISH CODE /opt/fish/code/vllm_omni/__init__.py
+FISH GPU {"time": 1798753684.046315, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 9540, "reserved_mib": 9578}
+FISH GPU {"time": 1798753689.2272217, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 11123, "reserved_mib": 11128}
+(StageEngineCoreProc_stage0_replica0 pid=1278) INFO 12-31 21:48:10 [model_runner.py:472] Model loading took 10.86 GiB memory and 9.427767 seconds
+FISH GPU {"time": 1798753694.6819246, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 11245, "reserved_mib": 11252}
+FISH GPU {"time": 1798753699.6835878, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 11549, "reserved_mib": 11556}
+FISH GPU {"time": 1798753704.686308, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 12477, "reserved_mib": 13334}
+FISH GPU {"time": 1798753709.9624522, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 11279, "reserved_mib": 13334}
+FISH GPU {"time": 1798753714.9665, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 12479, "reserved_mib": 13336}
+FISH GPU {"time": 1798753720.080627, "pid": 1278, "name": "VLLM::StageEngi", "allocated_mib": 12481, "reserved_mib": 13336}
+(StageEngineCoreProc_stage0_replica0 pid=1278) INFO 12-31 21:48:45 [kv_cache_utils.py:1200] GPU KV cache size: 398,336 tokens, Maximum concurrency for 16,384 tokens per request: 24.31x
+(StageEngineCoreProc_stage0_replica0 pid=1278) INFO 12-31 21:48:45 [extensible_kv_cache.py:577] Extended KV cache to 6224 blocks (54.70 GiB).
+FISH GPU {"time": 1798753737.2348394, "pid": 1448, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798753742.6359723, "pid": 1448, "name": "VLLM::StageEngi", "allocated_mib": 0, "reserved_mib": 2}
+(StageEngineCoreProc_stage1_replica0 pid=1448) INFO 12-31 21:49:02 [model_runner.py:472] Model loading took 0.0 GiB memory and 2.767600 seconds
+FISH GPU {"time": 1798753747.9997034, "pid": 1448, "name": "VLLM::StageEngi", "allocated_mib": 40, "reserved_mib": 62}
+FISH GPU {"time": 1798753783.018287, "pid": 1448, "name": "VLLM::StageEngi", "allocated_mib": 449, "reserved_mib": 474}
+FISH GPU {"time": 1798753788.0200825, "pid": 1448, "name": "VLLM::StageEngi", "allocated_mib": 1104, "reserved_mib": 1966}
+FISH GPU {"time": 1798753973.0903783, "pid": 1448, "name": "VLLM::StageEngi", "allocated_mib": 1121, "reserved_mib": 2158}
+FISH GPU {"time": 1798753993.0994394, "pid": 1448, "name": "VLLM::StageEngi", "allocated_mib": 1123, "reserved_mib": 2352}
+== off_server2
+FISH GPU {"time": 1798754335.204837, "pid": 2383, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798754354.470443, "pid": 2443, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+(StageEngineCoreProc_stage0_replica0 pid=2443) INFO 12-31 21:59:18 [fish_kvcache_backend.py:414] Installed Fish decode-only kvcache attention backend on 36 attention layers
+FISH CODE /opt/fish/code/vllm_omni/__init__.py
+FISH GPU {"time": 1798754359.6549203, "pid": 2443, "name": "VLLM::StageEngi", "allocated_mib": 9540, "reserved_mib": 9578}
+FISH GPU {"time": 1798754364.885623, "pid": 2443, "name": "VLLM::StageEngi", "allocated_mib": 11123, "reserved_mib": 11128}
+(StageEngineCoreProc_stage0_replica0 pid=2443) INFO 12-31 21:59:26 [model_runner.py:472] Model loading took 10.86 GiB memory and 9.498275 seconds
+FISH GPU {"time": 1798754371.1340396, "pid": 2443, "name": "VLLM::StageEngi", "allocated_mib": 12477, "reserved_mib": 13334}
+FISH GPU {"time": 1798754376.5031798, "pid": 2443, "name": "VLLM::StageEngi", "allocated_mib": 12481, "reserved_mib": 13336}
+(StageEngineCoreProc_stage0_replica0 pid=2443) INFO 12-31 21:59:39 [kv_cache_utils.py:1200] GPU KV cache size: 398,336 tokens, Maximum concurrency for 16,384 tokens per request: 24.31x
+(StageEngineCoreProc_stage0_replica0 pid=2443) INFO 12-31 21:59:39 [extensible_kv_cache.py:577] Extended KV cache to 6224 blocks (54.70 GiB).
+FISH GPU {"time": 1798754391.2069635, "pid": 2606, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+(StageEngineCoreProc_stage1_replica0 pid=2606) INFO 12-31 21:59:56 [model_runner.py:472] Model loading took 0.0 GiB memory and 2.777035 seconds
+FISH GPU {"time": 1798754397.8741498, "pid": 2606, "name": "VLLM::StageEngi", "allocated_mib": 40, "reserved_mib": 62}
+FISH GPU {"time": 1798754437.904104, "pid": 2606, "name": "VLLM::StageEngi", "allocated_mib": 482, "reserved_mib": 536}
+FISH GPU {"time": 1798754442.9064271, "pid": 2606, "name": "VLLM::StageEngi", "allocated_mib": 1128, "reserved_mib": 2158}
+FISH GPU {"time": 1798754652.9892292, "pid": 2606, "name": "VLLM::StageEngi", "allocated_mib": 1128, "reserved_mib": 2352}
+== on_server2
+FISH GPU {"time": 1798754983.1490304, "pid": 3536, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+FISH GPU {"time": 1798755002.415245, "pid": 3595, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+(StageEngineCoreProc_stage0_replica0 pid=3595) INFO 12-31 22:10:06 [fish_kvcache_backend.py:414] Installed Fish decode-only kvcache attention backend on 36 attention layers
+FISH CODE /opt/fish/code/vllm_omni/__init__.py
+FISH GPU {"time": 1798755007.95705, "pid": 3595, "name": "VLLM::StageEngi", "allocated_mib": 9540, "reserved_mib": 9578}
+FISH GPU {"time": 1798755013.4008765, "pid": 3595, "name": "VLLM::StageEngi", "allocated_mib": 11123, "reserved_mib": 11128}
+(StageEngineCoreProc_stage0_replica0 pid=3595) INFO 12-31 22:10:14 [fish_speech_fast_ar.py:460] Fish Speech Fast AR fused path enabled (capacity 64)
+(StageEngineCoreProc_stage0_replica0 pid=3595) INFO 12-31 22:10:16 [model_runner.py:472] Model loading took 11.4 GiB memory and 11.042527 seconds
+FISH GPU {"time": 1798755019.6338797, "pid": 3595, "name": "VLLM::StageEngi", "allocated_mib": 12992, "reserved_mib": 13858}
+FISH GPU {"time": 1798755025.041111, "pid": 3595, "name": "VLLM::StageEngi", "allocated_mib": 12996, "reserved_mib": 13860}
+(StageEngineCoreProc_stage0_replica0 pid=3595) INFO 12-31 22:10:26 [kv_cache_utils.py:1200] GPU KV cache size: 396,288 tokens, Maximum concurrency for 16,384 tokens per request: 24.19x
+(StageEngineCoreProc_stage0_replica0 pid=3595) INFO 12-31 22:10:26 [extensible_kv_cache.py:577] Extended KV cache to 6192 blocks (54.42 GiB).
+FISH GPU {"time": 1798755038.2410579, "pid": 3748, "name": "python3", "allocated_mib": 0, "reserved_mib": 0}
+(StageEngineCoreProc_stage1_replica0 pid=3748) INFO 12-31 22:10:43 [model_runner.py:472] Model loading took 0.0 GiB memory and 2.722849 seconds
+FISH GPU {"time": 1798755044.0198283, "pid": 3748, "name": "VLLM::StageEngi", "allocated_mib": 40, "reserved_mib": 62}
+FISH GPU {"time": 1798755079.5581946, "pid": 3748, "name": "VLLM::StageEngi", "allocated_mib": 1104, "reserved_mib": 1966}
+FISH GPU {"time": 1798755084.5601466, "pid": 3748, "name": "VLLM::StageEngi", "allocated_mib": 1114, "reserved_mib": 2156}
+FISH GPU {"time": 1798755244.6196854, "pid": 3748, "name": "VLLM::StageEngi", "allocated_mib": 1120, "reserved_mib": 2348}
+FISH GPU {"time": 1798755254.6238728, "pid": 3748, "name": "VLLM::StageEngi", "allocated_mib": 1124, "reserved_mib": 2542}
+FISH GPU {"time": 1798755454.7020981, "pid": 3748, "name": "VLLM::StageEngi", "allocated_mib": 1128, "reserved_mib": 2542}

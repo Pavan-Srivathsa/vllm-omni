@@ -1,0 +1,92 @@
+commit b2e8fc288c52f23c7cfe16a8ac54018e483667d2
+tree aa6aaaee4f56967775f2437dff75bd545792abfa
+vllm_omni folder tree 65e412b57b00eb65a75e578f3a4a6bc44de1b488
+
+The servers ran in this order: ON1, OFF1, OFF2, ON2. ON = fused Fast AR, OFF = the original.
+Speed and streaming. RTF below 1 is faster than playback. Smooth = no gap longer than 0.1 s.
+server test         finished failed audio s/s first sound s    p99    RTF    p99 clip s  smooth worst gap s  pieces
+ON1    speed_1_a          40      0      2.75         0.106  0.129  0.364  0.409   4.10    0.0%       0.218     4.9
+ON1    speed_16_a        300      0     29.55         0.169  0.410  0.528  0.558   4.13    0.0%       0.396     4.9
+ON1    speed_64_a        500      0     63.33         0.449  1.313  0.968  1.120   4.13    0.0%       1.464     4.1
+ON1    speed_1_b          40      0      2.84         0.104  0.124  0.351  0.387   4.12    0.0%       0.207     4.8
+ON1    speed_16_b        300      0     29.82         0.165  0.418  0.523  0.560   4.13    0.0%       0.392     4.9
+ON1    speed_64_b        500      0     65.26         0.429  1.182  0.937  1.047   4.12    0.0%       1.455     4.0
+OFF1   speed_1_a          40      0      2.34         0.113  0.149  0.429  0.463   4.08    0.0%       0.298     4.8
+OFF1   speed_16_a        300      0     25.25         0.180  0.383  0.619  0.655   4.14    0.0%       0.507     4.9
+OFF1   speed_64_a        500      0     58.51         0.419  1.130  1.043  1.130   4.12    0.0%       1.680     4.1
+OFF1   speed_1_b          40      0      2.35         0.113  0.127  0.425  0.465   4.08    0.0%       0.293     4.8
+OFF1   speed_16_b        300      0     25.02         0.185  0.372  0.625  0.662   4.13    0.0%       0.509     4.9
+OFF1   speed_64_b        500      0     58.68         0.431  1.159  1.040  1.149   4.10    0.0%       1.699     4.1
+OFF2   speed_1_a          40      0      2.38         0.110  0.120  0.420  0.431   4.08    0.0%       0.287     4.8
+OFF2   speed_16_a        300      0     25.37         0.181  0.403  0.615  0.643   4.12    0.0%       0.500     4.9
+OFF2   speed_64_a        500      0     58.74         0.434  1.094  1.034  1.137   4.12    0.0%       1.580     4.2
+OFF2   speed_1_b          40      0      2.39         0.110  0.116  0.418  0.450   4.07    0.0%       0.284     4.8
+OFF2   speed_16_b        300      0     25.16         0.181  0.403  0.621  0.648   4.13    0.0%       0.505     4.9
+OFF2   speed_64_b        500      0     59.47         0.424  1.107  1.030  1.132   4.12    0.0%       1.663     4.1
+ON2    speed_1_a          40      0      2.98         0.095  0.108  0.336  0.354   4.12    0.0%       0.189     4.9
+ON2    speed_16_a        300      0     31.02         0.157  0.370  0.504  0.525   4.13    0.0%       0.369     4.9
+ON2    speed_64_a        500      0     66.59         0.441  1.139  0.917  1.026   4.12    0.0%       1.348     4.1
+ON2    speed_1_b          40      0      2.84         0.103  0.122  0.352  0.380   4.11    0.0%       0.209     4.8
+ON2    speed_16_b        300      0     30.31         0.161  0.359  0.516  0.543   4.13    0.0%       0.385     4.9
+ON2    speed_64_b        500      0     66.21         0.413  1.087  0.928  1.046   4.11    0.0%       1.417     4.1
+
+Real speed. Every number is the mean of the runs in brackets.
+   1 users ON1    2.80 audio s/s (runs: 2.75, 2.84), first sound 0.105 s, smooth 0.0%
+   1 users OFF1   2.34 audio s/s (runs: 2.34, 2.35), first sound 0.113 s, smooth 0.0%
+   1 users OFF2   2.39 audio s/s (runs: 2.38, 2.39), first sound 0.110 s, smooth 0.0%
+   1 users ON2    2.91 audio s/s (runs: 2.98, 2.84), first sound 0.099 s, smooth 0.0%
+   1 users pair 1: ON 2.80, OFF 2.34, ON is 1.193x OFF; slowest ON against fastest OFF 1.168x
+   1 users pair 2: ON 2.91, OFF 2.39, ON is 1.219x OFF; slowest ON against fastest OFF 1.189x
+   1 users average: ON 2.85, OFF 2.37, ON is 1.206x OFF; slowest ON against fastest OFF 1.149x
+  16 users ON1   29.68 audio s/s (runs: 29.55, 29.82), first sound 0.167 s, smooth 0.0%
+  16 users OFF1  25.13 audio s/s (runs: 25.25, 25.02), first sound 0.183 s, smooth 0.0%
+  16 users OFF2  25.26 audio s/s (runs: 25.37, 25.16), first sound 0.181 s, smooth 0.0%
+  16 users ON2   30.66 audio s/s (runs: 31.02, 30.31), first sound 0.159 s, smooth 0.0%
+  16 users pair 1: ON 29.68, OFF 25.13, ON is 1.181x OFF; slowest ON against fastest OFF 1.170x
+  16 users pair 2: ON 30.66, OFF 25.26, ON is 1.214x OFF; slowest ON against fastest OFF 1.195x
+  16 users average: ON 30.17, OFF 25.20, ON is 1.197x OFF; slowest ON against fastest OFF 1.165x
+  64 users ON1   64.29 audio s/s (runs: 63.33, 65.26), first sound 0.439 s, smooth 0.0%
+  64 users OFF1  58.60 audio s/s (runs: 58.51, 58.68), first sound 0.425 s, smooth 0.0%
+  64 users OFF2  59.10 audio s/s (runs: 58.74, 59.47), first sound 0.429 s, smooth 0.0%
+  64 users ON2   66.40 audio s/s (runs: 66.59, 66.21), first sound 0.427 s, smooth 0.0%
+  64 users pair 1: ON 64.29, OFF 58.60, ON is 1.097x OFF; slowest ON against fastest OFF 1.079x
+  64 users pair 2: ON 66.40, OFF 59.10, ON is 1.123x OFF; slowest ON against fastest OFF 1.113x
+  64 users average: ON 65.35, OFF 58.85, ON is 1.110x OFF; slowest ON against fastest OFF 1.065x
+SPEED RESULT: average gains from 1.110x to 1.206x. ON is faster in both pairs at every user count.
+
+Long clip, one user, streamed:
+  ON1     50.4 s of audio, first sound 0.119 s, RTF 0.344, worst gap 0.204 s, 90 pieces
+  OFF1    47.6 s of audio, first sound 0.121 s, RTF 0.418, worst gap 0.291 s, 84 pieces
+  OFF2    46.6 s of audio, first sound 0.120 s, RTF 0.408, worst gap 0.282 s, 82 pieces
+  ON2     48.9 s of audio, first sound 0.107 s, RTF 0.321, worst gap 0.191 s, 86 pieces
+
+Peak GPU memory, start to stop of each server:
+  ON1   whole GPU 72513 MiB (722 samples, about one a second)
+        process 20 (python3): PyTorch peak 0 MiB in use, 0 MiB held
+        process 81 (VLLM::StageEngi): PyTorch peak 12996 MiB in use, 13860 MiB held
+        process 279 (VLLM::StageEngi): PyTorch peak 1126 MiB in use, 2354 MiB held
+  OFF1  whole GPU 72493 MiB (675 samples, about one a second)
+        process 1217 (python3): PyTorch peak 0 MiB in use, 0 MiB held
+        process 1278 (VLLM::StageEngi): PyTorch peak 12481 MiB in use, 13336 MiB held
+        process 1448 (VLLM::StageEngi): PyTorch peak 1123 MiB in use, 2352 MiB held
+  OFF2  whole GPU 72493 MiB (647 samples, about one a second)
+        process 2383 (python3): PyTorch peak 0 MiB in use, 0 MiB held
+        process 2443 (VLLM::StageEngi): PyTorch peak 12481 MiB in use, 13336 MiB held
+        process 2606 (VLLM::StageEngi): PyTorch peak 1128 MiB in use, 2352 MiB held
+  ON2   whole GPU 72873 MiB (576 samples, about one a second)
+        process 3536 (python3): PyTorch peak 0 MiB in use, 0 MiB held
+        process 3595 (VLLM::StageEngi): PyTorch peak 12996 MiB in use, 13860 MiB held
+        process 3748 (VLLM::StageEngi): PyTorch peak 1128 MiB in use, 2542 MiB held
+
+Calls that used Fish's own attention kernel: ON1 0, OFF1 0, OFF2 0, ON2 0
+
+Word errors (Whisper large-v3) and sound quality (UTMOS, int16 scale). Same sentences, 16 at once.
+server    clips   WER %   UTMOS  audio s each  WER above 50%  nothing heard
+ON1         500    1.47   4.503          3.60              0              0
+OFF1        500    1.50   4.503          3.60              0              0
+OFF2        500    1.59   4.503          3.60              0              0
+ON2         500    1.38   4.503          3.60              0              0
+ON minus OFF, with the 95% range:
+  WER   -0.120 points (-0.252 to -0.007), the top may be at most +0.5
+  UTMOS +0.0002 (-0.0009 to +0.0014), the drop may be at most 0.05
+QUALITY RESULT: PASS

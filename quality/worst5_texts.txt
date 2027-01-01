@@ -1,0 +1,39 @@
+off/1_off_server1_0043.flac  WER 33%
+  text:  Carnegie High also has two won state titles in boys cross country.
+  heard: Carnegie High also has 2-1 state titles in boys cross-country.
+
+off/2_off_server2_0229.flac  WER 33%
+  text:  ‘Coming, Sir,’ replied Sam, running upstairs.
+  heard: "'Coming, sir,' replied Sam, running upstairs."
+
+off/3_off_server1_0226.flac  WER 30%
+  text:  He was offered a 'one year tour' playing with Alice.
+  heard: He was offered a one-year tour playing with Alice.
+
+off/4_off_server2_0226.flac  WER 30%
+  text:  He was offered a 'one year tour' playing with Alice.
+  heard: he was offered a one-year tour playing with Alice.
+
+off/5_off_server1_0346.flac  WER 30%
+  text:  Kaufman Lake is also a popular full day hiking destination.
+  heard: Kauffman Lake is also a popular full-day hiking destination.
+
+on/1_on_server2_0043.flac  WER 33%
+  text:  Carnegie High also has two won state titles in boys cross country.
+  heard: Carnegie High also has two one-state titles in boys cross-country.
+
+on/2_on_server1_0226.flac  WER 30%
+  text:  He was offered a 'one year tour' playing with Alice.
+  heard: He was offered a one-year tour playing with Alice.
+
+on/3_on_server2_0226.flac  WER 30%
+  text:  He was offered a 'one year tour' playing with Alice.
+  heard: He was offered a one-year tour playing with Alice.
+
+on/4_on_server1_0346.flac  WER 30%
+  text:  Kaufman Lake is also a popular full day hiking destination.
+  heard: Kauffman Lake is also a popular full-day hiking destination.
+
+on/5_on_server2_0346.flac  WER 30%
+  text:  Kaufman Lake is also a popular full day hiking destination.
+  heard: Kauffman Lake is also a popular full-day hiking destination.

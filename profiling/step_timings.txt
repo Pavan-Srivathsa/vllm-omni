@@ -1,0 +1,116 @@
+
+=== NEW | short_64 | first stage (makes codes) ===
+248 of 497 steps used (steady steps, every user makes one token)
+average step 33.4 ms, middle step 32.1 ms, 63 users, longest user 358 tokens, average user 287 tokens
+  Slow AR (36 layers)                         12.08 ms   36.1%
+  Fast AR (9 small steps)                      9.01 ms   26.9%
+  setup loop (one user at a time)              3.77 ms   11.3%
+  prepare the batch                            1.86 ms    5.5%
+  pack results per user                        1.62 ms    4.9%
+  pick the next token                          1.02 ms    3.1%
+  Fast AR: gather inputs, save frames          1.01 ms    3.0%
+  token scores (logits)                        0.92 ms    2.7%
+  everything else (engine loop)                0.79 ms    2.4%
+  split results per user                       0.52 ms    1.6%
+  scheduler: choose users                      0.39 ms    1.2%
+  scheduler: handle results                    0.29 ms    0.9%
+  update user records                          0.12 ms    0.4%
+  pass codes between the two stages            0.04 ms    0.1%
+  users that skipped the setup loop: 0%
+  helper thread: bring results back to CPU: busy or waiting 0% of the time
+  steps that also read new prompts: 132, 20% of all time, voice clip encoding 0.0% of all time
+
+=== NEW | short_64 | audio stage (DAC) ===
+400 of 400 steps used (steps with work)
+average step 32.2 ms, middle step 25.0 ms, 3 users, longest user 0 tokens, average user 0 tokens
+  DAC decode (codes to sound)                 23.90 ms   74.2%
+  prepare the batch                            3.32 ms   10.3%
+  group and trim audio                         3.00 ms    9.3%
+  pack audio per user                          1.06 ms    3.3%
+  scheduler: choose users                      0.31 ms    1.0%
+  everything else (engine loop)                0.25 ms    0.8%
+  pass codes between the two stages            0.17 ms    0.5%
+  scheduler: handle results                    0.08 ms    0.3%
+  bring audio back to CPU                      0.07 ms    0.2%
+  update user records                          0.03 ms    0.1%
+  the audio stage had work 35% of the time
+
+=== OLD | short_64 | first stage (makes codes) ===
+240 of 500 steps used (steady steps, every user makes one token)
+average step 45.6 ms, middle step 43.7 ms, 63 users, longest user 360 tokens, average user 287 tokens
+  Fast AR (9 small steps)                     16.99 ms   37.2%
+  Slow AR (36 layers)                         12.41 ms   27.2%
+  setup loop (one user at a time)              4.51 ms    9.9%
+  prepare the batch                            2.79 ms    6.1%
+  pack results per user                        2.34 ms    5.1%
+  everything else (engine loop)                1.37 ms    3.0%
+  Fast AR: gather inputs, save frames          1.36 ms    3.0%
+  pick the next token                          1.20 ms    2.6%
+  token scores (logits)                        1.01 ms    2.2%
+  scheduler: choose users                      0.57 ms    1.3%
+  scheduler: handle results                    0.48 ms    1.0%
+  split results per user                       0.40 ms    0.9%
+  update user records                          0.16 ms    0.4%
+  pass codes between the two stages            0.04 ms    0.1%
+  users that skipped the setup loop: 0%
+  helper thread: bring results back to CPU: busy or waiting 1% of the time
+  steps that also read new prompts: 147, 23% of all time, voice clip encoding 0.0% of all time
+
+=== OLD | short_64 | audio stage (DAC) ===
+457 of 457 steps used (steps with work)
+average step 33.4 ms, middle step 26.6 ms, 3 users, longest user 0 tokens, average user 0 tokens
+  DAC decode (codes to sound)                 24.00 ms   71.8%
+  prepare the batch                            3.64 ms   10.9%
+  group and trim audio                         3.19 ms    9.5%
+  pack audio per user                          1.40 ms    4.2%
+  scheduler: choose users                      0.39 ms    1.2%
+  everything else (engine loop)                0.36 ms    1.1%
+  pass codes between the two stages            0.22 ms    0.7%
+  scheduler: handle results                    0.11 ms    0.3%
+  bring audio back to CPU                      0.08 ms    0.3%
+  update user records                          0.03 ms    0.1%
+  the audio stage had work 36% of the time
+TIMER  NEW    trace_64  while tracing    10 frames   Fast AR   8.77 ms   whole step  28.64 ms
+TIMER  OLD    trace_64  while tracing    10 frames   Fast AR  22.55 ms   whole step  43.91 ms
+
+================ OLD trace_64: 10 frames traced ================
+one frame: 2304 GPU jobs, working 15.92 ms, waiting between jobs 2.76 ms (15%)
+
+Top 15 GPU jobs
+                                                 GPU jobs   working   waiting    total        
+  nvjet_sm120_tst_mma_112x64x64_4_112x16x64_tmaAB_alignCD4_bz_TNNN       40   4.11 ms   0.01 ms  4.12 ms   22.1%
+  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::arra        1   0.00 ms   2.13 ms  2.13 ms   11.4%
+  nvjet_sm120_tst_mma_128x72x64_3_32x72x64_tmaAB_alignCD4_splitK_TNNN       40   2.00 ms   0.00 ms  2.01 ms   10.7%
+  nvjet_sm120_tst_mma_128x80x64_3_32x40x64_tmaAB_alignCD4_splitK_TNNN       40   1.41 ms   0.00 ms  1.41 ms    7.5%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFun      449   1.12 ms   0.28 ms  1.40 ms    7.5%
+  void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false, cutlass:       40   1.03 ms   0.00 ms  1.04 ms    5.5%
+  nvjet_sm120_tst_mma_128x64x64_4_32x32x64_tmaAB_alignCD4_splitK_TNNN       40   0.71 ms   0.00 ms  0.71 ms    3.8%
+  void (anonymous namespace)::softmax_warp_forward<c10::BFloat16, c10::BFloat16, float, 10, false, fal       27   0.63 ms   0.00 ms  0.63 ms    3.4%
+  void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_interna       49   0.58 ms   0.01 ms  0.59 ms    3.2%
+  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float,       89   0.55 ms   0.01 ms  0.56 ms    3.0%
+  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f      120   0.51 ms   0.00 ms  0.51 ms    2.7%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymou       50   0.26 ms   0.10 ms  0.36 ms    1.9%
+  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::a      240   0.26 ms   0.03 ms  0.28 ms    1.5%
+  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunct       10   0.26 ms   0.00 ms  0.26 ms    1.4%
+  void at::native::bitonicSortKVInPlace<2, -1, 16, 16, c10::BFloat16, long, at::native::GTOp<c10::BFlo        9   0.22 ms   0.00 ms  0.22 ms    1.2%
+
+================ NEW trace_64: 10 frames traced ================
+one frame: 381 GPU jobs, working 7.74 ms, waiting between jobs 0.32 ms (4%)
+
+Top 15 GPU jobs
+                                                 GPU jobs   working   waiting    total        
+  nvjet_sm120_tst_mma_112x64x64_4_112x16x64_tmaAB_alignCD4_bz_TNNN       32   3.23 ms   0.00 ms  3.23 ms   40.1%
+  nvjet_sm120_tst_mma_128x72x64_3_32x72x64_tmaAB_alignCD4_splitK_TNNN       32   1.39 ms   0.00 ms  1.39 ms   17.3%
+  nvjet_sm120_tst_mma_128x80x64_3_32x40x64_tmaAB_alignCD4_splitK_TNNN       32   0.99 ms   0.00 ms  0.99 ms   12.3%
+  nvjet_sm120_tst_mma_128x64x64_4_32x32x64_tmaAB_alignCD4_splitK_TNNN       32   0.55 ms   0.00 ms  0.55 ms    6.8%
+  nvjet_sm120_tst_mma_128x128x64_3_64x32x64_tmaAB_alignCD4_bz_TNNN        4   0.34 ms   0.00 ms  0.34 ms    4.3%
+  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, f      117   0.30 ms   0.00 ms  0.30 ms    3.7%
+  _fast_attn_kernel                                    36   0.29 ms   0.00 ms  0.30 ms    3.7%
+  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::arra        1   0.00 ms   0.29 ms  0.29 ms    3.6%
+  nvjet_sm120_tst_mma_128x128x64_3_32x64x64_tmaAB_alignCD4_splitK_TNNN        8   0.26 ms   0.00 ms  0.26 ms    3.2%
+  nvjet_sm120_tst_mma_192x128x64_2_48x64x64_tmaAB_alignCD4_splitK_TNNN        4   0.11 ms   0.00 ms  0.11 ms    1.4%
+  _silu_mul_rms_kernel                                 36   0.08 ms   0.00 ms  0.09 ms    1.1%
+  _fish_sample_kernel                                   9   0.09 ms   0.00 ms  0.09 ms    1.1%
+  nvjet_sm120_tst_mma_64x64x64_6_16x64x64_tmaAB_alignCD4_splitK_TNNN        9   0.05 ms   0.00 ms  0.05 ms    0.7%
+  void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1        2   0.00 ms   0.02 ms  0.02 ms    0.2%
+  _rms_rows_kernel                                      9   0.02 ms   0.00 ms  0.02 ms    0.2%
